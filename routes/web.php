@@ -1,27 +1,32 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-// PASTIKAN ANDA SUDAH MEMBUAT FILE AdminController di folder App/Http/Controllers/
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LaporanController; // BARIS INI DITAMBAHKAN
+use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
-// Rute ROOT ('/') didefinisikan secara terpisah
 Route::get('/', function () {
-    return view('welcome');
+    return view('login');
 });
 
-// Rute ADMIN ('/admin') sekarang didefinisikan secara terpisah di luar fungsi di atas.
-// Ini akan mengarahkan ke metode 'admin' di 'AdminController'.
+//ini route login
+Route::post('/login', [LoginController::class, 'login']);
+
+//ini route admin
 Route::get('/admin', [AdminController::class, 'admin']);
 
-// Tambahkan rute lain Anda di sini...
+//routing crud Barang
+Route::get('/admin/barang', [AdminController::class, 'barang']); //ini untuk menampilkan data
+Route::get('/admin/barang/tambah', [AdminController::class, 'tambah_barang']); //ini untuk menampilkan form tambah
+Route::get('/admin/barang/edit/{id}', [AdminController::class, 'edit_barang']); //ini untuk menampilkan form edit
+Route::get('/admin/barang/delete/{id}', [AdminController::class, 'delete_barang']); //ini untuk menghapus data
+Route::post('/admin/barang/simpan', [AdminController::class, 'simpan_barang']); //ini untuk menyimpan data
+Route::post('/admin/barang/update/{id}', [AdminController::class, 'update_barang']); //ini untuk mengupdate data
+
+//routing laporan (SEKARANG AKAN MENEMUKAN LAPORANCONTROLLER)
+Route::get('/admin/laporan', [LaporanController::class, 'index']);
+Route::get('/admin/laporan/barang', [LaporanController::class, 'cetak_barang']);
+
+Route::get('/kasir', function () {
+    return view('layouts.master');
+});
